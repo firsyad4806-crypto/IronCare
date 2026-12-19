@@ -1,11 +1,77 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IronCare</title>
 <style>
-:root{--w:#8f343b;--p:#f8e5e7;--l:#efd7da;--t:#493436}*{box-sizing:border-box}body{margin:0;background:#f7eff0;color:var(--t);font:15px system-ui}.app{max-width:540px;margin:auto;background:white;min-height:100vh;padding-bottom:30px}header{background:linear-gradient(135deg,#8f343b,#c96a78);color:white;padding:22px;border-radius:0 0 22px 22px}main{padding:15px}.card{border:1px solid var(--l);border-radius:15px;padding:15px;margin:12px 0}h2{color:var(--w);font-size:18px}label{display:block;font-size:12px;margin-top:10px}input,textarea{width:100%;padding:11px;border:1px solid var(--l);border-radius:9px;margin:5px 0;font:inherit}button{background:var(--w);color:white;border:0;border-radius:9px;padding:10px 13px;margin:5px 3px;cursor:pointer}.alt{background:var(--p);color:var(--w)}.small{font-size:12px;color:#806e70}.hidden,.view{display:none}.view.active{display:block}nav{display:flex;overflow:auto;gap:4px;position:sticky;top:0;background:white}nav button{white-space:nowrap;font-size:12px}.entry{padding:8px 0;border-bottom:1px solid var(--l)}.notice{background:#fff5e8;padding:12px;border-radius:10px;font-size:12px}
-</style></head><body><div class="app"><header><b style="font-size:22px">♥ IronCare</b><div>Pendamping pengingat dan catatan terapi zat besi</div></header><main>
+:root{--wine:#8f343b;--rose:#c96a78;--pink:#f8e5e7;--line:#ecd6da;--ink:#493436;--muted:#887779;--soft:#fff5f6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;background:#fff;min-height:100vh;padding-bottom:36px}
+header{background:linear-gradient(125deg,var(--wine),var(--rose));color:#fff;padding:30px 24px 38px;border-radius:0 0 34px 34px}
+.brandline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.pill{border:1px solid #ffffff66;background:#ffffff20;border-radius:30px;padding:7px 13px;font-size:13px}
+header h1{font-size:clamp(25px,5vw,34px);line-height:1.2;margin:34px 0 10px;letter-spacing:-.5px}
+header p{margin:0;font-size:17px;color:#fff0f1}
+main{padding:24px 20px}
+.card{border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 0;background:#fff;box-shadow:0 2px 8px #6c27300a}
+h2{color:var(--wine);font-size:22px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;margin:6px 0;font:inherit;color:var(--ink);background:#fff}
+button{background:var(--wine);color:#fff;border:0;border-radius:13px;padding:13px 17px;margin:5px 3px;cursor:pointer;font:inherit;font-weight:650}
+button:focus-visible{outline:3px solid #d99aa3;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.alt{background:var(--pink);color:var(--wine)}
+.small{font-size:13px;color:var(--muted)}
+.hidden,.view{display:none}
+.view.active{display:block}
+nav{display:none}
+.hero-reminder{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:24px;margin:4px 0 18px}
+.eyebrow{font-size:13px;letter-spacing:2px;font-weight:800;color:var(--rose);margin:0 0 8px}
+.big-time{font-size:48px;line-height:1.1;font-weight:850;color:var(--wine);margin:0 0 12px}
+.reminder-desc{font-size:18px;margin:0 0 8px}
+.reminder-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;color:var(--muted)}
+.progress-track{height:12px;border-radius:20px;background:#f3e5e8;overflow:hidden;margin:14px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--rose));border-radius:20px;transition:width .2s}
+.section-title{font-size:23px;color:var(--wine);margin:26px 0 12px}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-card{min-height:145px;border:1px solid var(--line);border-radius:22px;background:#fff;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:0 2px 8px #6c27300a}
+.menu-card .emoji{font-size:30px}
+.menu-card strong{font-size:16px;color:#725e61}
+.notice{background:#fff5e8;padding:15px 17px;border-radius:15px;font-size:14px;margin:16px 0;color:#68524a}
+.entry{padding:12px 0;border-bottom:1px solid var(--line)}
+.auth-card{margin-top:18px}
+@media(min-width:600px){main{padding:30px 30px}.hero-reminder{padding:28px}.menu-card{min-height:165px}}
+@media(max-width:380px){main{padding:18px 14px}.brand{font-size:26px}.menu-card{padding:15px;min-height:130px}.big-time{font-size:42px}}
+</style></head><body><div class="app"><header>
+<div class="brandline"><div class="brand">♥️ IronCare</div><span class="pill">Teman terapi zat besi</span></div>
+<h1>Langkah kecil, rutin setiap hari.</h1>
+<p>Pengingat dan catatan kepatuhan minum obat zat besi.</p>
+</header><main>
 <section id="auth"><div class="card"><h2>Masuk / Daftar</h2><p class="small">Akun menggunakan Firebase Authentication. Profil dan catatan disimpan lokal di browser.</p><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button id="login">Masuk</button><button class="alt" id="register">Daftar akun</button><p id="authMsg" class="small"></p></div></section>
-<section id="app" class="hidden"><p id="who" class="small"></p><button id="logout" class="alt">Keluar</button><nav><button data-tab="home">Beranda</button><button data-tab="profile">Profil</button><button data-tab="schedule">Pengingat</button><button data-tab="history">Riwayat</button><button data-tab="education">Edukasi</button></nav>
-<section id="home" class="view active"><div class="card"><h2>Beranda</h2><p id="summary">Jadwal belum diatur.</p><button id="taken">Tandai sudah minum</button></div><div class="notice">Pengingat hanya berjalan saat halaman terbuka. Notifikasi saat browser tertutup belum tersedia.</div></section>
+<section id="app" class="hidden"><p id="who" class="small"></p>
+<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button id="logout" class="alt">Keluar</button></div>
+<nav><button data-tab="home">Beranda</button><button data-tab="profile">Profil</button><button data-tab="schedule">Pengingat</button><button data-tab="history">Riwayat</button><button data-tab="education">Edukasi</button></nav>
+<section id="home" class="view active">
+<div class="hero-reminder">
+<p class="eyebrow">JADWAL PENGINGAT HARI INI</p>
+<p class="big-time" id="homeTime">08.00</p>
+<p class="reminder-desc" id="homeDrug">Suplemen zat besi • sesuai resep</p>
+<p class="small" id="homeInstruction">Ikuti dosis dan petunjuk pada resep/etiket obat.</p>
+<div class="reminder-foot"><span id="todayStatus">Belum ditandai diminum</span><button id="taken">Tandai sudah minum ✓</button></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Catatan kepatuhan</strong><strong id="adherenceCount">0 hari</strong></div>
+<div class="progress-track"><div class="progress-fill" id="adherenceBar"></div></div>
+<p class="small" style="margin-bottom:0">Jumlah hari yang sudah Anda tandai dalam 7 hari terakhir.</p>
+</div>
+<h2 class="section-title">Menu IronCare</h2>
+<div class="menu-grid">
+<button class="menu-card" data-tab="schedule"><span class="emoji">⏰</span><strong>Atur pengingat</strong></button>
+<button class="menu-card" data-tab="education"><span class="emoji">📖</span><strong>Panduan singkat</strong></button>
+<button class="menu-card" data-tab="history"><span class="emoji">☑️</span><strong>Riwayat kepatuhan</strong></button>
+<button class="menu-card" data-tab="profile"><span class="emoji">📝</span><strong>Profil pengguna</strong></button>
+</div>
+<div class="notice">Pengingat hanya berjalan saat halaman terbuka. Notifikasi saat browser tertutup belum tersedia.</div>
+</section>
 <section id="profile" class="view"><div class="card"><h2>Profil pengguna</h2><label>Nama panggilan</label><input id="name"><label>Rentang usia (opsional)</label><input id="age"><label>Catatan umum</label><textarea id="note"></textarea><button id="saveProfile">Simpan profil</button><p id="profileMsg" class="small"></p></div></section>
 <section id="schedule" class="view"><div class="card"><h2>Pengingat zat besi</h2><label>Nama obat sesuai resep</label><input id="drug"><label>Waktu</label><input id="time" type="time" value="08:00"><label>Catatan</label><textarea id="instruction"></textarea><button id="saveSchedule">Simpan jadwal</button><button id="notify" class="alt">Izinkan notifikasi</button><p id="scheduleMsg" class="small"></p></div><div class="notice">Ikuti dosis dan petunjuk dokter/apoteker. Jangan menggandakan dosis yang terlupa tanpa arahan tenaga kesehatan.</div></section>
 <section id="history" class="view"><div class="card"><h2>Riwayat kepatuhan</h2><div id="historyList" class="small">Belum ada catatan.</div></div></section>
@@ -19,7 +85,7 @@ const ready=!Object.values(firebaseConfig).some(v=>v.startsWith("GANTI_"));let a
 const $=id=>document.getElementById(id), key=()=>user?'ironcare_'+user.uid:null;
 function data(){try{return JSON.parse(localStorage.getItem(key()))||{profile:{},schedule:{},history:[]}}catch(e){return {profile:{},schedule:{},history:[]}}}
 function save(d){localStorage.setItem(key(),JSON.stringify(d))}
-function tab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='history')renderHistory()}
+function tab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='history')renderHistory();if(id==='home')summary()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function session(u){user=u;$('auth').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);if(!u){clearInterval(timer);return}$('who').textContent='Akun: '+u.email+' | data lokal perangkat';loadAll();startTimer()}
 if(ready){firebase.initializeApp(firebaseConfig);auth=firebase.auth();auth.onAuthStateChanged(session)}else $('authMsg').textContent='Isi konfigurasi Firebase terlebih dahulu.';
@@ -27,11 +93,24 @@ $('register').onclick=async()=>{try{if(!auth)throw Error('Konfigurasi Firebase b
 $('login').onclick=async()=>{try{if(!auth)throw Error('Konfigurasi Firebase belum diisi.');await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);$('authMsg').textContent='Berhasil masuk.'}catch(e){$('authMsg').textContent=e.message}};
 $('logout').onclick=()=>auth.signOut();
 function loadAll(){let d=data(),p=d.profile||{},s=d.schedule||{};$('name').value=p.name||'';$('age').value=p.age||'';$('note').value=p.note||'';$('drug').value=s.drug||'';$('time').value=s.time||'08:00';$('instruction').value=s.instruction||'';summary()}
-function summary(){let s=data().schedule||{};$('summary').textContent=s.time?'Pengingat '+s.time+' — '+(s.drug||'suplemen zat besi'):'Jadwal belum diatur.'}
+function summary(){
+ let d=data(),s=d.schedule||{},h=d.history||[],today=new Date().toLocaleDateString('sv-SE');
+ $('homeTime').textContent=(s.time||'08:00').replace(':','.');
+ $('homeDrug').textContent=(s.drug||'Suplemen zat besi')+' • sesuai resep';
+ $('homeInstruction').textContent=s.instruction||'Ikuti dosis dan petunjuk pada resep/etiket obat.';
+ let doneToday=h.some(x=>x.date===today);
+ $('todayStatus').textContent=doneToday?'Sudah ditandai diminum hari ini':'Belum ditandai diminum';
+ $('taken').disabled=doneToday;
+ let now=new Date(),start=new Date(now);start.setDate(now.getDate()-6);
+ let dates=new Set(h.filter(x=>{let dt=new Date(x.date+'T00:00:00');return dt>=start&&dt<=now}).map(x=>x.date));
+ let count=dates.size;
+ $('adherenceCount').textContent=count+' hari';
+ $('adherenceBar').style.width=(count/7*100)+'%';
+}
 $('saveProfile').onclick=()=>{let d=data();d.profile={name:$('name').value,age:$('age').value,note:$('note').value};save(d);$('profileMsg').textContent='Profil tersimpan di browser ini.'};
 $('saveSchedule').onclick=()=>{let d=data();d.schedule={drug:$('drug').value,time:$('time').value,instruction:$('instruction').value};save(d);summary();$('scheduleMsg').textContent='Jadwal tersimpan di browser ini.'};
 $('notify').onclick=async()=>{if(!('Notification'in window))return $('scheduleMsg').textContent='Browser tidak mendukung notifikasi.';let p=await Notification.requestPermission();$('scheduleMsg').textContent='Izin notifikasi: '+p+'. Biarkan halaman tetap terbuka.'};
 function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(!user||!('Notification'in window)||Notification.permission!=='granted')return;let n=new Date(),t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),k=n.toDateString()+t;if(data().schedule.time===t&&last!==k){last=k;new Notification('Pengingat IronCare',{body:'Periksa jadwal terapi zat besi sesuai petunjuk tenaga kesehatan.'})}},15000)}
-$('taken').onclick=()=>{let d=data(),date=new Date().toLocaleDateString('sv-SE');d.history.unshift({date,status:'Ditandai sudah minum'});d.history=d.history.slice(0,90);save(d);renderHistory();alert('Catatan disimpan di browser ini.')};
+$('taken').onclick=()=>{let d=data(),date=new Date().toLocaleDateString('sv-SE');d.history.unshift({date,status:'Ditandai sudah minum'});d.history=d.history.slice(0,90);save(d);renderHistory();summary();alert('Catatan disimpan di browser ini.')};
 function renderHistory(){let h=data().history||[];$('historyList').innerHTML=h.length?h.map(x=>`<div class="entry">${x.date} — ${x.status}</div>`).join(''):'Belum ada catatan.'}
 </script></body></html>
