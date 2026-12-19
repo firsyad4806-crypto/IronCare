@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 /* Ganti placeholder dengan nilai firebaseConfig dari Firebase Console. */
-const firebaseConfig={apiKey:"GANTI_API_KEY",authDomain:"GANTI_PROJECT_ID.firebaseapp.com",projectId:"GANTI_PROJECT_ID",appId:"GANTI_APP_ID"};
+const firebaseConfig={apiKey:"AIzaSyDuDJrRhRgA-jHk2fKemwF_x-Ma_3wyOrI",authDomain:"ironcare-7c635.firebaseapp.com",projectId:"ironcare-7c635",appId:"1:916200840856:web:d4272ade9b207a68c37aed"};
 const ready=!Object.values(firebaseConfig).some(v=>v.startsWith("GANTI_"));let auth,user,timer,last='';
 const $=id=>document.getElementById(id), key=()=>user?'ironcare_'+user.uid:null;
 function data(){try{return JSON.parse(localStorage.getItem(key()))||{profile:{},schedule:{},history:[]}}catch(e){return {profile:{},schedule:{},history:[]}}}
