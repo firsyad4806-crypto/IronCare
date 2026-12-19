@@ -152,4 +152,11 @@ $('saveNote').onclick=()=>{notes.unshift({date:$('noteDate').value,symptom:$('sy
 function renderNotes(){$('notesList').innerHTML=notes.length?notes.map(n=>`<div class="entry"><b>${n.date}</b> • ${n.symptom}<br>${(n.text||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</div>`).join(''):'Belum ada catatan.'}
 fillSchedule();render();
 </script>
+ </const firebaseConfig = {
+    apiKey: "AIzaSyDuDJrRhRgA-jHk2fKemwF_x-Ma_3wyOrI",
+    authDomain: "ironcare-7c635.firebaseapp.com",
+    projectId: "ironcare-7c635",
+    storageBucket: "ironcare-7c635.firebasestorage.app",
+    messagingSenderId: "916200840856",
+    appId: "1:916200840856:web:9ad1bf961268d257c37aed",
 </body></html>
